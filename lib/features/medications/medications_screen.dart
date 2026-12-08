@@ -32,13 +32,18 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
   @override
   Widget build(BuildContext context) {
     final members = ref.watch(membersProvider).value ?? const [];
-    final meds = ref.watch(medicationsProvider((query: _query, memberId: _memberId)));
+    final meds = ref.watch(
+      medicationsProvider((query: _query, memberId: _memberId)),
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('Medicamentos')),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'fab-meds',
         onPressed: () => context.push(
-            _memberId == null ? '/medications/new' : '/medications/new?member=$_memberId'),
+          _memberId == null
+              ? '/medications/new'
+              : '/medications/new?member=$_memberId',
+        ),
         icon: const Icon(Icons.add_rounded),
         label: const Text('Novo'),
       ),
@@ -76,7 +81,10 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: const Text('Todos'),
+                      label: const Text(
+                        'Todos',
+                        style: TextStyle(color: Colors.black),
+                      ),
                       selected: _memberId == null,
                       onSelected: (_) => setState(() => _memberId = null),
                     ),
@@ -86,9 +94,13 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         avatar: MemberAvatar(m, size: 24),
-                        label: Text(m.firstName),
+                        label: Text(
+                          m.firstName,
+                          style: TextStyle(color: Colors.black),
+                        ),
                         selected: _memberId == m.id,
-                        onSelected: (s) => setState(() => _memberId = s ? m.id : null),
+                        onSelected: (s) =>
+                            setState(() => _memberId = s ? m.id : null),
                       ),
                     ),
                 ],
@@ -111,7 +123,8 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
                     return EmptyState(
                       icon: Icons.family_restroom_rounded,
                       title: 'Primeiro, cadastre um membro',
-                      message: 'Todo medicamento pertence a uma pessoa do grupo.',
+                      message:
+                          'Todo medicamento pertence a uma pessoa do grupo.',
                       actionLabel: 'Adicionar membro',
                       onAction: () => context.push('/members/new'),
                     );
@@ -119,7 +132,8 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
                   return EmptyState(
                     icon: Icons.medication_rounded,
                     title: 'Nenhum medicamento ainda',
-                    message: 'Cadastre os medicamentos prescritos para receber lembretes.',
+                    message:
+                        'Cadastre os medicamentos prescritos para receber lembretes.',
                     actionLabel: 'Cadastrar medicamento',
                     onAction: () => context.push('/medications/new'),
                   );
@@ -132,10 +146,12 @@ class _MedicationsScreenState extends ConsumerState<MedicationsScreen> {
                       ? Padding(
                           padding: const EdgeInsets.only(left: 4),
                           child: Text(
-                            Fmt.plural(list.length, 'medicamento', 'medicamentos'),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
+                            Fmt.plural(
+                              list.length,
+                              'medicamento',
+                              'medicamentos',
+                            ),
+                            style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(color: AppColors.textMuted),
                           ),
                         )

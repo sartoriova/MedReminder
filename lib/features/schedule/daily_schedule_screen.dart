@@ -17,7 +17,8 @@ class DailyScheduleScreen extends ConsumerStatefulWidget {
   const DailyScheduleScreen({super.key});
 
   @override
-  ConsumerState<DailyScheduleScreen> createState() => _DailyScheduleScreenState();
+  ConsumerState<DailyScheduleScreen> createState() =>
+      _DailyScheduleScreenState();
 }
 
 class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
@@ -39,7 +40,9 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final members = ref.watch(membersProvider).value ?? const [];
-    final doses = ref.watch(dayScheduleProvider((day: _day, memberId: _memberId)));
+    final doses = ref.watch(
+      dayScheduleProvider((day: _day, memberId: _memberId)),
+    );
     final today = dateOnly(DateTime.now());
     return Scaffold(
       appBar: AppBar(
@@ -79,22 +82,31 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
                           color: sel ? AppColors.primary : Colors.white,
                           borderRadius: BorderRadius.circular(18),
                           border: Border.all(
-                              color: isSameDay(d, today) ? AppColors.primary : AppColors.border,
-                              width: isSameDay(d, today) ? 2 : 1),
+                            color: isSameDay(d, today)
+                                ? AppColors.primary
+                                : AppColors.border,
+                            width: isSameDay(d, today) ? 2 : 1,
+                          ),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(Fmt.weekdayShort(d),
-                                style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: sel ? Colors.white : AppColors.textMuted)),
-                            Text('${d.day}',
-                                style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w800,
-                                    color: sel ? Colors.white : AppColors.text)),
+                            Text(
+                              Fmt.weekdayShort(d),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: sel ? Colors.white : AppColors.textMuted,
+                              ),
+                            ),
+                            Text(
+                              '${d.day}',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w800,
+                                color: sel ? Colors.white : AppColors.text,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -114,7 +126,10 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: const Text('Todos'),
+                      label: const Text(
+                        'Todos',
+                        style: TextStyle(color: Colors.black),
+                      ),
                       selected: _memberId == null,
                       onSelected: (_) => setState(() => _memberId = null),
                     ),
@@ -124,9 +139,13 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         avatar: MemberAvatar(m, size: 24),
-                        label: Text(m.firstName),
+                        label: Text(
+                          m.firstName,
+                          style: TextStyle(color: Colors.black),
+                        ),
                         selected: _memberId == m.id,
-                        onSelected: (s) => setState(() => _memberId = s ? m.id : null),
+                        onSelected: (s) =>
+                            setState(() => _memberId = s ? m.id : null),
                       ),
                     ),
                 ],
@@ -136,10 +155,14 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
             child: Row(
               children: [
-                Expanded(child: Text(Fmt.relativeDay(_day), style: t.titleLarge)),
+                Expanded(
+                  child: Text(Fmt.relativeDay(_day), style: t.titleLarge),
+                ),
                 if (doses.hasValue && doses.requireValue.isNotEmpty)
-                  Text(_summary(DoseStats.from(doses.requireValue)),
-                      style: t.bodyMedium?.copyWith(color: AppColors.textMuted)),
+                  Text(
+                    _summary(DoseStats.from(doses.requireValue)),
+                    style: t.bodyMedium?.copyWith(color: AppColors.textMuted),
+                  ),
               ],
             ),
           ),
@@ -163,11 +186,17 @@ class _DailyScheduleScreenState extends ConsumerState<DailyScheduleScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                   children: [
                     for (final e in groups.entries) ...[
-                      SectionHeader(e.key, padding: const EdgeInsets.fromLTRB(4, 16, 0, 8)),
+                      SectionHeader(
+                        e.key,
+                        padding: const EdgeInsets.fromLTRB(4, 16, 0, 8),
+                      ),
                       for (final o in e.value)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: DoseTile(occurrence: o, onTap: () => context.push(doseRoute(o))),
+                          child: DoseTile(
+                            occurrence: o,
+                            onTap: () => context.push(doseRoute(o)),
+                          ),
                         ),
                     ],
                   ],

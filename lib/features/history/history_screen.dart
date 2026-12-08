@@ -16,6 +16,7 @@ import '../doses/dose_ui.dart';
 /// Tela 15 — Histórico de administrações.
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key, this.medicationId});
+
   final int? medicationId;
 
   @override
@@ -45,7 +46,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final history = ref.watch(historyProvider(filter));
     String? medName;
     if (_medicationId != null) {
-      medName = ref.watch(medicationDetailProvider(_medicationId!)).value?.medication.name;
+      medName = ref
+          .watch(medicationDetailProvider(_medicationId!))
+          .value
+          ?.medication
+          .name;
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Histórico')),
@@ -83,7 +88,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text(s == null ? 'Todas' : '${s.label}s', style: TextStyle(color: Colors.black),),
+                      label: Text(
+                        s == null ? 'Todas' : '${s.label}s',
+                        style: TextStyle(color: Colors.black),
+                      ),
                       selected: _status == s,
                       onSelected: (_) => setState(() => _status = s),
                     ),
@@ -101,7 +109,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: const Text('Todos os membros'),
+                      label: const Text(
+                        'Todos os membros',
+                        style: TextStyle(color: Colors.black),
+                      ),
                       selected: _memberId == null,
                       onSelected: (_) => setState(() => _memberId = null),
                     ),
@@ -111,9 +122,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         avatar: MemberAvatar(m, size: 24),
-                        label: Text(m.firstName),
+                        label: Text(
+                          m.firstName,
+                          style: TextStyle(color: Colors.black),
+                        ),
                         selected: _memberId == m.id,
-                        onSelected: (s) => setState(() => _memberId = s ? m.id : null),
+                        onSelected: (s) =>
+                            setState(() => _memberId = s ? m.id : null),
                       ),
                     ),
                 ],
@@ -140,20 +155,31 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                   children: [
                     AppCard(
-                      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 8,
+                      ),
                       child: Row(
                         children: [
                           _Num('Tomadas', stats.taken, AppColors.success),
                           _Num('Esquecidas', stats.missed, AppColors.danger),
                           _Num('Pendentes', stats.pending, AppColors.warning),
-                          _Num('Adesão', null, AppColors.primary,
-                              text: stats.adherence == null ? '—' : Fmt.percent(stats.adherence!)),
+                          _Num(
+                            'Adesão',
+                            null,
+                            AppColors.primary,
+                            text: stats.adherence == null
+                                ? '—'
+                                : Fmt.percent(stats.adherence!),
+                          ),
                         ],
                       ),
                     ),
                     for (final e in byDay.entries) ...[
-                      SectionHeader(Fmt.relativeDay(e.key),
-                          padding: const EdgeInsets.fromLTRB(4, 18, 0, 8)),
+                      SectionHeader(
+                        Fmt.relativeDay(e.key),
+                        padding: const EdgeInsets.fromLTRB(4, 18, 0, 8),
+                      ),
                       for (final o in e.value)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
@@ -165,9 +191,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                         ),
                     ],
                     const SizedBox(height: 8),
-                    Text('Toque em uma dose para corrigir o registro.',
-                        style: t.bodyMedium?.copyWith(color: AppColors.textMuted),
-                        textAlign: TextAlign.center),
+                    Text(
+                      'Toque em uma dose para corrigir o registro.',
+                      style: t.bodyMedium?.copyWith(color: AppColors.textMuted),
+                      textAlign: TextAlign.center,
+                    ),
                   ],
                 );
               },
@@ -181,6 +209,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
 class _Num extends StatelessWidget {
   const _Num(this.label, this.value, this.color, {this.text});
+
   final String label;
   final int? value;
   final Color color;
@@ -191,11 +220,23 @@ class _Num extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          Text(text ?? '$value',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: color)),
+          Text(
+            text ?? '$value',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
           FittedBox(
-            child: Text(label,
-                style: const TextStyle(fontSize: 14, color: AppColors.textMuted, fontWeight: FontWeight.w600)),
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 14,
+                color: AppColors.textMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
